@@ -12,18 +12,18 @@ def excelToCsv(folder):
     Returns:
         None
     """
-    for excelFile in os.listdir(folder):
+    for excelFile in os.listdir(folder):        #翻遍文件夹
         # Skip non-xlsx files, load the workbook object.
         if not excelFile.endswith("xlsx"):
             continue
         wb = openpyxl.load_workbook(excelFile)
 
-        for sheetName in wb.get_sheet_names():
+        for sheetName in wb.get_sheet_names():  #一xlsx文件内可以有多个sheet，一个csv只能存一个表
             # Loop through every sheet in the workbook.
             sheet = wb.get_sheet_by_name(sheetName)
 
             # Create the CSV filename from the Excel filename and sheet title.
-            csvFilename = excelFile.split(".")[0] + "_" + sheet.title + ".csv"
+            csvFilename = excelFile.split(".")[0] + "_" + sheet.title + ".csv"#excelFile.split(".")：按点号 . 把 "grades.xlsx" 切开，变成一个包含两段文字的列表：["grades", "xlsx"]
             csvFileObj = open(csvFilename, "w", newline="")
 
             # Create the csv.writer object for this CSV file.
